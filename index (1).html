@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="la">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MINISTERIVM RERVM EXTERNARVM · Ministry of Foreign Affairs of Rome</title>
+<meta name="description" content="Official website of the Ministry of Foreign Affairs of the Roman Empire — Provinces, Embassies, Consular Services and Treaties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Ad contentum principale salire · Skip to main content</a>
+
+<!-- ============ TOP UTILITY BAR ============ -->
+<div class="topbar">
+  <div class="topbar__inner">
+    <div class="topbar__auc" id="aucDate" aria-live="polite"><!-- filled by JS --></div>
+    <nav class="topbar__links" aria-label="Utility navigation">
+      <button class="lang-toggle" id="langToggle" type="button" aria-pressed="false">
+        <span class="lang-current">LA</span> / <span class="lang-alt">EN</span>
+      </button>
+      <a href="#embassies">Legationes</a>
+      <a href="#services">Emergentia · Emergency</a>
+      <button class="icon-btn" id="searchToggle" type="button" aria-expanded="false" aria-controls="searchPanel">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M10 2a8 8 0 105.29 14.03l4.34 4.34 1.41-1.41-4.34-4.34A8 8 0 0010 2zm0 2a6 6 0 110 12 6 6 0 010-12z" fill="currentColor"/></svg>
+        <span>Quaere</span>
+      </button>
+    </nav>
+  </div>
+</div>
+
+<div class="search-panel" id="searchPanel" hidden>
+  <form class="search-panel__form" id="searchForm">
+    <label for="searchInput" class="sr-only">Quaere per situm · Search the site</label>
+    <input type="text" id="searchInput" placeholder="Quaere provincias, legationes, edicta… · Search provinces, embassies, decrees…" autocomplete="off">
+    <button type="submit">Quaere</button>
+  </form>
+  <p class="search-panel__note" id="searchNote" role="status"></p>
+</div>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="masthead__inner">
+    <div class="seal" id="sealButton" role="button" tabindex="0" aria-label="Sigillum Imperii — vide signum officiale">
+      <svg class="seal__svg" viewBox="0 0 160 160" aria-hidden="true">
+        <circle class="seal__ring" cx="80" cy="80" r="72"/>
+        <circle class="seal__ring seal__ring--inner" cx="80" cy="80" r="60"/>
+        <path class="seal__laurel" id="laurelLeft" d="M80 20 C 60 34, 52 60, 58 90 C 62 112, 72 128, 80 138" />
+        <path class="seal__laurel" id="laurelRight" d="M80 20 C 100 34, 108 60, 102 90 C 98 112, 88 128, 80 138" />
+        <text class="seal__spqr" x="80" y="76" text-anchor="middle">SPQR</text>
+        <text class="seal__motto" x="80" y="94" text-anchor="middle">SENATVS·POPVLVSQVE·ROMANVS</text>
+      </svg>
+    </div>
+    <div class="masthead__title">
+      <p class="masthead__eyebrow">IMPERIVM ROMANVM</p>
+      <h1>Ministerivm Rervm Externarvm</h1>
+      <p class="masthead__sub">Ministry of Foreign Affairs — Office of the Provinces, Legations &amp; Treaties</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MAIN NAV ============ -->
+<nav class="mainnav" aria-label="Primary navigation">
+  <button class="mainnav__toggle" id="navToggle" aria-expanded="false" aria-controls="mainnavList">
+    <span></span><span></span><span></span>
+    <span class="sr-only">Aperi indicem · Open menu</span>
+  </button>
+  <ul class="mainnav__list" id="mainnavList">
+    <li><a href="#hero" class="active">Domus <span>Home</span></a></li>
+    <li><a href="#minister">De Ministro <span>The Minister</span></a></li>
+    <li class="has-dropdown">
+      <a href="#embassies" aria-haspopup="true" aria-expanded="false">Provinciae et Legationes <span>Provinces &amp; Embassies</span></a>
+      <ul class="dropdown">
+        <li><a href="#embassies">Aegyptus — Alexandria</a></li>
+        <li><a href="#embassies">Gallia — Lugdunum</a></li>
+        <li><a href="#embassies">Syria — Antiochia</a></li>
+        <li><a href="#embassies">Hispania — Tarraco</a></li>
+      </ul>
+    </li>
+    <li><a href="#services">Peregrinatio et Consularia <span>Travel &amp; Consular</span></a></li>
+    <li><a href="#treaties">Foedera <span>Treaties</span></a></li>
+    <li><a href="#news">Nuntii <span>Press</span></a></li>
+  </ul>
+</nav>
+
+<!-- ============ ANNOUNCEMENT TICKER ============ -->
+<div class="ticker" aria-label="Recent announcements">
+  <div class="ticker__label">EDICTA RECENTIA</div>
+  <div class="ticker__track" id="tickerTrack">
+    <!-- duplicated in JS for seamless loop -->
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero__inner">
+      <p class="hero__kicker">Officium ab Rebus Externis</p>
+      <h2 class="hero__title">
+        <span class="carve-line">PAX</span>
+        <span class="carve-line">ET</span>
+        <span class="carve-line carve-line--wide">CONCORDIA</span>
+      </h2>
+      <p class="hero__desc">
+        Ministerium Rervm Externarvm foedera servat, legationes per provincias regit, et civibvs Romanis
+        peregre viventibus auxilium praestat. &mdash; The Ministry upholds treaties, oversees embassies across
+        the provinces, and assists Roman citizens abroad.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#services">Petitio Salvi Conductus <span>Apply for Safe-Conduct (Visa)</span></a>
+        <a class="btn btn--ghost" href="#embassies">Invenire Legationem <span>Find an Embassy</span></a>
+      </div>
+    </div>
+    <div class="hero__frieze" aria-hidden="true"></div>
+  </section>
+
+  <!-- ============ NEWS ============ -->
+  <section class="news" id="news">
+    <div class="section-head">
+      <p class="section-head__eyebrow">03 · Nuntii</p>
+      <h2>Nuntii Recentes <span>Latest Announcements</span></h2>
+    </div>
+    <div class="news__grid" id="newsGrid">
+      <!-- rendered by JS -->
+    </div>
+  </section>
+
+  <!-- ============ MINISTER ============ -->
+  <section class="minister" id="minister">
+    <div class="minister__portrait" aria-hidden="true">
+      <svg viewBox="0 0 200 240">
+        <path class="bust" d="M100 20c-24 0-40 20-40 44 0 16 6 28 16 36-30 10-50 34-52 64h152c-2-30-22-54-52-64 10-8 16-20 16-36 0-24-16-44-40-44z"/>
+        <path class="laurel-crown" d="M46 70 Q60 50 100 52 Q140 50 154 70" />
+      </svg>
+    </div>
+    <div class="minister__text">
+      <p class="section-head__eyebrow">04 · De Ministro</p>
+      <h2>Verbum Ministri <span>A Word from the Minister</span></h2>
+      <blockquote>
+        &ldquo;Imperium non solis armis, sed fide inter gentes servatur. Officium nostrum est pontes facere,
+        non muros.&rdquo;
+        <span class="translation">&ldquo;An empire is preserved not by arms alone, but by trust among nations.
+        Our task is to build bridges, not walls.&rdquo;</span>
+      </blockquote>
+      <p class="minister__name">GNAEVS·AVRELIVS·SCAVRVS</p>
+      <p class="minister__role">Minister Rervm Externarvm · Minister of Foreign Affairs</p>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES ============ -->
+  <section class="services" id="services">
+    <div class="section-head">
+      <p class="section-head__eyebrow">05 · Officia</p>
+      <h2>Officia Consularia <span>Consular Services</span></h2>
+    </div>
+    <div class="services__grid">
+      <button class="service-card" data-service="salvus">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h32v28H8z" class="sc-a"/><path d="M8 10l16 12 16-12" class="sc-b"/></svg>
+        <h3>Salvus Conductus <span>Safe-Conduct / Visa</span></h3>
+        <p>Petitio ad iter per provincias faciendum. <span>Application to travel through the provinces.</span></p>
+      </button>
+      <button class="service-card" data-service="tabulae">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="6" width="28" height="36" class="sc-a"/><line x1="16" y1="16" x2="32" y2="16" class="sc-b"/><line x1="16" y1="24" x2="32" y2="24" class="sc-b"/><line x1="16" y1="32" x2="26" y2="32" class="sc-b"/></svg>
+        <h3>Civis Peregre <span>Citizens Abroad</span></h3>
+        <p>Auxilium civibus Romanis extra Italiam degentibus. <span>Support for Roman citizens living abroad.</span></p>
+      </button>
+      <button class="service-card" data-service="urgens">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4l20 10v10c0 14-8 22-20 20-12 2-20-6-20-20V14z" class="sc-a"/><line x1="24" y1="16" x2="24" y2="26" class="sc-b"/><circle cx="24" cy="32" r="1.5" class="sc-b"/></svg>
+        <h3>Auxilium Urgens <span>Emergency Assistance</span></h3>
+        <p>Contactus statim si in periculo peregre versaris. <span>Immediate contact if you are in danger abroad.</span></p>
+      </button>
+      <button class="service-card" data-service="verify">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="12" class="sc-a"/><path d="M16 26l-4 18 12-6 12 6-4-18" class="sc-b"/></svg>
+        <h3>Verificare Documentum <span>Verify a Document</span></h3>
+        <p>Confirma authenticitatem sigilli officialis. <span>Confirm the authenticity of an official seal.</span></p>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ TREATIES ============ -->
+  <section class="treaties" id="treaties">
+    <div class="section-head">
+      <p class="section-head__eyebrow">06 · Foedera</p>
+      <h2>Archivum Foederum <span>Treaty Archive</span></h2>
+    </div>
+    <table class="treaties__table">
+      <thead>
+        <tr><th>Gens <span>Nation</span></th><th>Genus <span>Type</span></th><th>Annus AUC</th><th>Status</th></tr>
+      </thead>
+      <tbody id="treatiesBody">
+        <!-- rendered by JS -->
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ============ EMBASSIES ============ -->
+  <section class="embassies" id="embassies">
+    <div class="section-head">
+      <p class="section-head__eyebrow">07 · Legationes</p>
+      <h2>Legationes per Provincias <span>Embassies Across the Provinces</span></h2>
+    </div>
+    <div class="embassies__controls">
+      <label for="embassyFilter" class="sr-only">Quaere provinciam · Filter provinces</label>
+      <input type="text" id="embassyFilter" placeholder="Quaere provinciam vel urbem… · Search a province or city…">
+    </div>
+    <ul class="embassies__list" id="embassiesList">
+      <!-- rendered by JS -->
+    </ul>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div class="site-footer__col">
+      <p class="footer-seal">SPQR</p>
+      <p>Ministerium Rervm Externarvm<br>Forum Romanum, Roma</p>
+    </div>
+    <div class="site-footer__col">
+      <h4>Officium <span>Ministry</span></h4>
+      <ul>
+        <li><a href="#minister">De Ministro</a></li>
+        <li><a href="#news">Nuntii</a></li>
+        <li><a href="#treaties">Foedera</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h4>Civibus <span>For Citizens</span></h4>
+      <ul>
+        <li><a href="#services">Salvus Conductus</a></li>
+        <li><a href="#embassies">Legationes</a></li>
+        <li><a href="#services">Auxilium Urgens</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__col">
+      <h4>Contactus <span>Contact</span></h4>
+      <ul>
+        <li>Via Sacra, Roma I</li>
+        <li>legatus@rebus-externis.imperium.rom</li>
+        <li>MMMCLXXIX AUC</li>
+      </ul>
+    </div>
+  </div>
+  <div class="site-footer__bottom">
+    <p>&copy; <span id="footerYearAUC"></span> AUC · Imperium Romanum. Omnia iura reservantur. <span>All rights reserved. (Fictional site.)</span></p>
+  </div>
+</footer>
+
+<!-- ============ WAX SEAL MODAL ============ -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal__close" id="modalClose" aria-label="Claude modal · Close">&times;</button>
+    <div class="modal__stamp" id="modalStamp">
+      <svg viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="54"/>
+        <text x="60" y="56" text-anchor="middle">SPQR</text>
+        <text x="60" y="72" text-anchor="middle" class="modal__stamp-small">SIGNATVM</text>
+      </svg>
+    </div>
+    <h3 id="modalTitle">Officium Apertum <span>Coming Soon</span></h3>
+    <p id="modalBody">Hoc officium nunc in tabulariis publicis paratur.<br><span>This service is currently being prepared in the public archives.</span></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
